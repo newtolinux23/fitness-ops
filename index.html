@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitness Ops Console</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,6 +259,18 @@ header .tabs a{color:#ffffffb3}header .tabs a.on{color:#fff;border-color:var(--a
 .fms.s2 b{background:var(--warn)}.fms.s1 b,.fms.s0 b{background:var(--bad)}
 @media print{body.print-rep header,body.print-rep .noprint,body.print-rep #view>:not(#fitReport){display:none!important}body.print-rep #fitReport{border:0;padding:0}body.print-rep{background:#fff}}
 @media(prefers-reduced-motion:reduce){.livedot,.block,.kcard,.medal,.slide,.trk .f.grow{animation:none!important}}
+
+.bnum{container-type:inline-size;min-width:0}.bnum b{font-size:clamp(34px,21cqi,72px)}
+/* Phones */
+@media(max-width:860px){.grid2[style*="grid-template-columns"],.grid3[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+.scope select{min-width:0;width:100%;font-size:13px;padding-left:8px;padding-right:22px}
+header .sub{font-size:13px}
+.bars .l,.bars .v{white-space:normal}
+.bars .v{font-size:12px}
+.tabs{-webkit-overflow-scrolling:touch}
+}
 </style>
 
 <header class="band">
@@ -822,7 +836,7 @@ function surveyForm(){
    <button class="btn" type="submit"${pend.length?'':' disabled'}>Submit survey</button></form></div>`;
 }
 const formHtml=()=>!ui.form?'':ui.form.mode==='sess'?sessForm():ui.form.mode==='fit'?fitForm():ui.form.mode==='raffle'?raffleForm():ui.form.mode==='rep'?repForm():ui.form.mode==='meet'?meetForm():ui.form.mode==='log'?logForm():ui.form.mode==='checkin'?checkinForm():ui.form.mode==='survey'?surveyForm():clientForm();
-const banner=()=>LIVE.demo?`<div class="flash">Demo mode: this preview isn’t connected to the shared database, so entries stay in this browser. Open the published link to use shared data and sign-ins.</div>`:LIVE.err?`<div class="flash">${esc(LIVE.err)}</div>`:'';
+const banner=()=>LIVE.demo?`<div class="flash">Demo mode: all data is sample data, and anything you enter is saved in this browser only.</div>`:LIVE.err?`<div class="flash">${esc(LIVE.err)}</div>`:'';
 const resBadge=r=>`<span class="badge ${r==='Sold PT'?'b-ok':r==='Not interested'||r==='No show'?'b-no':r==='Not assessed yet'?'b-n':'b-mid'}">${esc(r||'–')}</span>`;
 
 V.myday=()=>{
@@ -1458,7 +1472,8 @@ V.fitness=()=>{
    <li><b>Calorie deficit</b> = pounds × 3,500 ÷ weeks ÷ 7.</li></ul></div>
    <p class="note">Norms: VO2 max table from your assessment sheet, Cooper distances and push-ups from <a href="https://www.topendsports.com/testing/tests/cooper.htm">Topend Sports</a> (ACSM-based push-up norms; standard push-ups only).</p></details>`;
 };
-function fitDownload(f){const html=`<!doctype html><html><head><meta charset="utf-8"><title>Fitness assessment: ${esc(f.client)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}.n{text-align:right}.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}.b-ok{background:#d8f0e0}.b-mid{background:#f7ead2}.b-no{background:#f6d9da}.noprint{display:none}h3{margin-top:22px;border-bottom:2px solid #ff4f00;padding-bottom:4px}.grid2,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fmsgrid{display:flex;flex-wrap:wrap;gap:8px}.fms{border:1px solid #ddd;border-radius:8px;padding:6px 10px}.pcard{border:1px solid #ddd;border-radius:8px;padding:8px}</style></head><body>${fitReport(f)}</body></html>`;
+function fitDownload(f){const html=`<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Fitness assessment: ${esc(f.client)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}.n{text-align:right}.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}.b-ok{background:#d8f0e0}.b-mid{background:#f7ead2}.b-no{background:#f6d9da}.noprint{display:none}h3{margin-top:22px;border-bottom:2px solid #ff4f00;padding-bottom:4px}.grid2,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fmsgrid{display:flex;flex-wrap:wrap;gap:8px}.fms{border:1px solid #ddd;border-radius:8px;padding:6px 10px}.pcard{border:1px solid #ddd;border-radius:8px;padding:8px}</style></head><body>${fitReport(f)}</body></html>`;
   return html}
 
 // ---------- v4: goals, leaderboard, satisfaction, kudos, AI report, boardroom ----------
@@ -1918,4 +1933,8 @@ function upload(inp){
   rd.readAsText(file);
 }
 }
+</script>
+<script>/* Phones: keep the active tab visible in scrolling tab rows */
+(()=>{const fix=()=>{document.querySelectorAll('header .on, header [aria-selected="true"]').forEach(a=>{const p=a.parentElement;if(p&&p.scrollWidth>p.clientWidth+2){const l=a.offsetLeft-p.offsetLeft-(p.clientWidth-a.offsetWidth)/2;p.scrollLeft=Math.max(0,l)}})};
+const h=()=>document.querySelector('header');const go=()=>{const el=h();if(!el)return setTimeout(go,200);new MutationObserver(()=>requestAnimationFrame(fix)).observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});fix()};go();addEventListener('hashchange',()=>setTimeout(fix,50))})();
 </script>
