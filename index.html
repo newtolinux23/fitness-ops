@@ -279,8 +279,84 @@ header .sub{font-size:13px}
 .fsfoot .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
 .fsfoot a{color:inherit;font-weight:700;text-decoration-color:var(--acc);text-underline-offset:3px}
 .fsfoot .fstag{color:var(--ink);font-weight:600}
+/* v10: wide-screen shell, gauges, compact boxes */
+.tree{display:none}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.gauge{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:12px;padding:12px 10px 12px}
+.gauge svg{width:100%;max-width:170px;height:auto;display:block;overflow:visible}
+.gauge .gt{stroke:var(--track)}.gauge .gv{stroke:var(--good);transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+.gauge.mid .gv{stroke:var(--warn)}.gauge.lo .gv{stroke:var(--bad)}
+.gauge .gk{stroke:var(--acc)}
+.gauge b{font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:-30px;line-height:1.1;white-space:nowrap}
+.gauge span{font-weight:600;font-size:13.5px;line-height:1.25}
+.gauge small{color:var(--mut);font-size:12.5px;line-height:1.3}
+#view.enter .gauge .gv{animation:gfill 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gfill{from{stroke-dasharray:0 100}}
+.kpi.gk{display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:8px;align-items:center;align-content:start}
+.kpi.gk>span{grid-column:1/-1}
+.kpi.gk>svg{grid-column:2;grid-row:2/span 2;width:68px;height:auto;overflow:visible;align-self:center}
+.kpi.gk>b,.kpi.gk>i{grid-column:1}
+.kpi.gk .gt{stroke:var(--track)}.kpi.gk .gv{stroke:var(--good)}.kpi.gk.mid .gv{stroke:var(--warn)}.kpi.gk.lo .gv{stroke:var(--bad)}.kpi.gk .gk{stroke:var(--acc)}
+#view.enter .kpi.gk .gv{animation:gfill 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.dgrid>.panel{margin:0!important}
+
+.tbox{max-height:min(64vh,600px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:6px}
+.tbox thead th{position:sticky;top:0;z-index:1;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.cbox{max-height:min(72vh,760px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 2px 2px;align-items:start}
+.bars.bbox{max-height:min(56vh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px 6px 6px 0}
+@media(max-width:860px){.kpis>.kpi:last-child:nth-child(odd){grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){#view.enter .gauge .gv,#view.enter .kpi.gk .gv{animation:none}}
+
+@media (min-width:1100px), (orientation:landscape) and (min-width:700px) and (max-height:620px){
+ :root{--sw:272px}
+ .app{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);align-items:start;min-height:100vh}
+ header.band{grid-column:1;grid-row:1/span 2;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:inset -1px 0 0 #ffffff1a}
+ header.band::after{inset:auto auto -160px -200px}
+ header .wrap{max-width:none}
+ header .hrow{display:block}
+ header h1{font-size:24px;line-height:1.1}
+ header .sub{font-size:12.5px;line-height:1.45;margin-top:8px}
+ .scope{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+ .scope label{font-size:11.5px}
+ .scope select{width:100%;min-width:0;min-height:36px;font-size:14px;padding:6px 8px}
+ #secs,#tabs{display:none!important}
+ .tree{display:block;margin-top:18px;padding-top:6px;border-top:1px solid #ffffff22}
+ .tree p{margin:14px 0 4px;padding:0 10px;font-size:12px;font-weight:600;color:#ffffff8c}
+ .tree a{display:flex;align-items:center;min-height:36px;padding:6px 10px;border-radius:8px;color:#ffffffd0;text-decoration:none;font-size:14px;font-weight:500;line-height:1.2;position:relative}
+ .tree a:hover{background:#ffffff14;color:#fff}
+ .tree a.on{background:#ffffff24;color:#fff;font-weight:650}
+ .tree a.on::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--acc)}
+ main.band,.fsfoot{grid-column:2}
+ main.band{padding-top:26px;padding-left:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px)}
+ .fsfoot{padding-left:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px);margin-top:0}
+ #view.wrap,.fsfoot .wrap{max-width:1680px}
+ .kpis.kpi5{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:620px){
+ :root{--sw:214px}
+ header.band{padding-top:12px}
+ header h1{font-size:19px}
+ header .sub{display:none}
+ .fsmark{margin-bottom:6px}
+ .tree a{min-height:32px;padding:4px 10px;font-size:13px}
+ main.band{padding-top:14px}
+ .headline{font-size:20px;margin-bottom:12px}
+ .kpi b{font-size:20px}
+ .tbox{max-height:72vh}.bars.bbox{max-height:68vh}
+ .kpis,.kpis.kpi5{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kpis>.kpi:last-child:nth-child(3n+2){grid-column:span 2}.kpis>.kpi:last-child:nth-child(3n+1){grid-column:span 3}.kpis>.kpi:last-child:nth-child(3n){grid-column:auto}
+ .kpi{padding:8px 12px}.kpi span{font-size:12px}.kpi:not(.gk)>svg{height:20px;width:auto}
+ .gauges{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.gauge small{display:none}
+ .grid2,.grid3,.dgrid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:1500px){
+ .lbgrid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
+@media print{.app{display:block}header.band{position:static;height:auto}}
 </style>
 
+<div class="app">
 <header class="band">
   <div class="wrap">
     <div class="hrow">
@@ -289,10 +365,12 @@ header .sub{font-size:13px}
     </div>
     <nav class="secs" id="secs" aria-label="Sections"></nav>
     <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+    <nav class="tree" id="tree" aria-label="All pages"></nav>
   </div>
 </header>
 <main class="band"><div class="wrap boot" id="view">Loading the console…</div></main>
 <footer class="band fsfoot noprint"><div class="wrap"><span><b>Fitness Ops Console</b> is a <a href="https://fewerscreen.com/" target="_blank" rel="noopener">FewerScreen</a> app, built by Rob Alicea.</span><span class="fstag">Less typing. More business.</span><span>© 2026 FewerScreen · All data shown is sample data.</span></div></footer>
+</div>
 
 <script>
 {
@@ -464,6 +542,11 @@ function stats(f){
 }
 const bar=(label,v,max,target,valTxt,cls='')=>`<span class="l">${esc(label)}</span><div class="trk"><div class="f ${cls}" style="width:${Math.min(100,pct(v,max)).toFixed(1)}%"></div>${target!=null?`<div class="t" style="left:calc(${Math.min(100,pct(target,max)).toFixed(1)}% - 1px)"></div>`:''}</div><span class="v">${valTxt}</span>`;
 const kpi=(v,l,d='')=>`<div class="kpi"><span>${l}</span><b>${v}</b>${d}</div>`;
+const gArc=(v,max,target,min=0)=>{const P=x=>Math.max(0,Math.min(100,(x-min)/(max-min)*100));const p=P(v);let k='';if(target!=null){const a=Math.PI*(1-P(target)/100),c=Math.cos(a),s2=Math.sin(a);k=`<line class="gk" x1="${(50+33*c).toFixed(1)}" y1="${(50-33*s2).toFixed(1)}" x2="${(50+48*c).toFixed(1)}" y2="${(50-48*s2).toFixed(1)}" stroke-width="3" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 100 56" aria-hidden="true"><path class="gt" d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100"/><path class="gv" d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="${p.toFixed(1)} 100"/>${k}</svg>`};
+const gState=(v,target,hiGood=true,band=10)=>target==null?'':(hiGood?(v>=target?'':v>=target-band?'mid':'lo'):(v<=target?'':v<=target+band?'mid':'lo'));
+const gauge=(v,max,target,valTxt,label,sub='',st='',min=0)=>`<div class="gauge ${st}" role="img" aria-label="${esc(label)}: ${esc(valTxt)}">${gArc(v,max,target,min)}<b>${valTxt}</b><span>${label}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+const gkpi=(valTxt,label,sub,v,max,target,st='',min=0)=>`<div class="kpi gk ${st}"><span>${label}</span><b>${valTxt}</b>${sub||''}${gArc(v,max,target,min)}</div>`;
 const delta=(ok,txt)=>`<i style="color:var(${ok?'--good':'--bad'})">${txt}</i>`;
 const sel=(id,opts,val,attrs='')=>`<select id="${id}" ${attrs}>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${v===val?' selected':''}>${esc(t)}</option>`}).join('')}</select>`;
 const scopeTxt=()=>LOC!=='All'?LOC:SC.a!=='All'?`${SC.a} area (${locs().length} clubs)`:SC.r!=='All'?`${SC.r} region (${locs().length} clubs)`:`all ${locs().length} clubs`;
@@ -567,7 +650,7 @@ V.trainers=()=>{
   const mx=Math.max(130,...ts.map(t=>t.tob));const lm=n=>{const st=LIVE.staff.find(x=>x.name===n.name&&x.club===n.loc);const m=st&&lastMeet(st.id);return m?age(m.date)+'d ago':'–'};
   const tot={rev:sum(ts,t=>t.rev),bud:sum(ts,t=>t.budget),sess:sum(ts,t=>t.sessions),sales:sum(ts,t=>t.newSales),ren:pct(sum(ts,t=>t.renewed),sum(ts,t=>t.renewDue)),ret:pct(sum(ts,t=>t.clients),sum(ts,t=>t.clients+t.lost))};
   return `<h2>Trainer performance, rolling 30 days</h2>
-  <div class="kpis">${kpi(money(tot.rev),'PT revenue',delta(tot.rev>=tot.bud,f0(pct(tot.rev,tot.bud))+' of budget'))}${kpi(money(tot.sales),'New package sales')}${kpi(num(tot.sess),'PT sessions delivered')}${kpi(f0(tot.ren),'Renewal rate',delta(tot.ren>=75,'goal 75%'))}${kpi(f0(tot.ret),'Client retention, 90d',delta(tot.ret>=80,'goal 80%'))}</div>
+  <div class="kpis kpi5">${gkpi(money(tot.rev),'PT revenue',delta(tot.rev>=tot.bud,f0(pct(tot.rev,tot.bud))+' of budget'),pct(tot.rev,tot.bud),130,100,gState(pct(tot.rev,tot.bud),100,true,15))}${gkpi(`${ts.filter(t=>t.tob>=100).length}<span style="font-size:.6em;color:var(--mut)"> / ${ts.length}</span>`,'Trainers at budget',`<i style="color:var(--mut)">${f0(pct(ts.filter(t=>t.tob>=100).length,ts.length))} of the team</i>`,pct(ts.filter(t=>t.tob>=100).length,ts.length),100,50,gState(pct(ts.filter(t=>t.tob>=100).length,ts.length),50,true,20))}${kpi(num(tot.sess),'PT sessions delivered',`<i style="color:var(--mut)">${money(tot.sales)} new package sales</i>`)}${gkpi(f0(tot.ren),'Renewal rate',delta(tot.ren>=75,'goal 75%'),tot.ren,100,75,gState(tot.ren,75,true,15))}${gkpi(f0(tot.ret),'Client retention, 90d',delta(tot.ret>=80,'goal 80%'),tot.ret,100,80,gState(tot.ret,80,true,15))}</div>
   <div class="grid2"><div class="panel"><h3>Revenue against monthly budget</h3><div class="bars">${ts.slice().sort((a,b)=>b.tob-a.tob).map(t=>bar(t.name,t.tob,mx,100,`${f0(t.tob)} <span style="color:var(--mut);font-weight:500">${money(t.rev)}</span>`,t.tob>=100?'ok':t.tob<85?'lo':'')).join('')}</div>
   <p class="note">Revenue = recurring billing of active clients + new packages sold. Orange mark is 100% of budget.</p></div>
   <div class="panel"><h3>Renewal rate: clients whose package ended who bought again</h3><div class="bars">${ts.slice().sort((a,b)=>b.renewal-a.renewal).map(t=>bar(t.name,t.renewal,100,75,`${f0(t.renewal)} <span style="color:var(--mut);font-weight:500">${t.renewed}/${t.renewDue}</span>`,t.renewal>=75?'ok':t.renewal<60?'lo':'')).join('')}</div>
@@ -1241,13 +1324,12 @@ V.dash=()=>{
   <div class="kpis kpi5">${tile('active','Active memberships',num,true,`<i style="color:var(${netA>=0?'--good':'--bad'})">${netA>=0?'+':''}${num(netA)} in 30 days</i>`)}${tile('joins','New members',num)}${tile('cancels','Cancellations',num,false)}${tile('assess','Assessments',num)}${tile('sales','PT packages sold',num)}
    ${tile('pt','Active PT clients',num,true,`<i style="color:var(--mut)">${f1(pct(Y.pt,Y.active))}% penetration</i>`)}${tile('sessions','PT sessions',num)}${tile('ptRev','PT revenue',money)}
    ${tile('memRev','Membership revenue',money)}${tile('visits','Check-ins',num)}</div>
-  ${morningCheck()}
-  <div class="grid2">
+  <div class="panel"><h3>Month-end pace: where this month lands at today’s rate</h3>${el>0?`<div class="gauges">${[['joins','New members',num,sum(lmFull,o=>o.joins),'last month',true],['assess','Assessments',num,sum(lmFull,o=>o.assess),'last month',true],['sales','PT packages',num,sum(lmFull,o=>o.sales),'last month',true],['cancels','Cancellations',num,sum(lmFull,o=>o.cancels),'last month',false],['ptRev','PT revenue',money,budget,'budget',true]].map(([k,l,fm,ref,rl,up])=>{const pr=proj(k),r=pct(pr,ref);return gauge(r,150,100,f0(r),l,`${fm(pr)} pace · ${fm(sum(mtd,o=>o[k]))} so far · ${fm(ref)} ${rl}`,gState(r,100,up,10))}).join('')}</div>
+    <p class="note">${el} day${el>1?'s':''} in. Pace = so far ÷ days elapsed × ${dim}, shown as a share of last month’s total (PT revenue: of the ${money(budget)} budget). Orange mark is 100%; for cancellations, under 100% is good.</p>`:'<p class="note">First day of the month: pace starts tomorrow.</p>'}</div>
+  <div class="dgrid">${morningCheck()}
    <div class="panel"><h3>What the numbers say</h3><ul class="todo">${ins.slice(0,6).map(([t,x])=>`<li><b style="font-size:16px;min-width:1.4em;color:var(${t==='good'?'--good':'--bad'})">${t==='good'?'▲':'▼'}</b><span>${esc(x)}</span></li>`).join('')}</ul>
    <p class="note">Checked automatically each day against the same weekday over the last 4 weeks.</p></div>
-   <div class="panel"><h3>Where we’re heading this month</h3>${el>0?`<div class="scroll"><table><thead><tr><th></th><th class="n">So far</th><th class="n">Same days last month</th><th class="n">Month-end pace</th></tr></thead><tbody>
-    ${[['joins','New members',num],['cancels','Cancellations',num],['assess','Assessments',num],['sales','PT packages',num],['ptRev','PT revenue',money]].map(([k,l,fm])=>`<tr><td>${l}</td><td class="n">${fm(sum(mtd,o=>o[k]))}</td><td class="n">${fm(sum(lmSame,o=>o[k]))} ${arrow(chg(sum(mtd,o=>o[k]),sum(lmSame,o=>o[k])),goodUp(k))}</td><td class="n"><b>${fm(proj(k))}</b></td></tr>`).join('')}</tbody></table></div>
-    <p class="note">${el} day${el>1?'s':''} in. Pace = so far ÷ days elapsed × ${dim}. Last month finished at ${num(sum(lmFull,o=>o.joins))} joins and ${money(sum(lmFull,o=>o.ptRev))} PT revenue. PT budget ${money(budget)}.</p>`:'<p class="note">First day of the month: pace starts tomorrow.</p>'}</div></div>
+</div>
   <div class="panel" style="margin-top:16px"><h3>Yesterday by club</h3><div class="scroll"><table><thead><tr><th>Club</th><th class="n">Active</th><th class="n">New</th><th class="n">Cancels</th><th class="n">Assessed</th><th class="n">PT sold</th><th class="n">PT clients</th><th class="n">Penetration</th><th class="n">Sessions</th><th class="n">PT revenue</th></tr></thead><tbody>
   ${rowsC.map(({l,o})=>`<tr><td>${esc(l)}</td><td class="n">${num(o.active)}</td><td class="n">${o.joins}</td><td class="n">${o.cancels}</td><td class="n">${o.assess}</td><td class="n">${o.sales}</td><td class="n">${num(o.pt)}</td><td class="n">${f1(pct(o.pt,o.active))}%</td><td class="n">${o.sessions}</td><td class="n">${money(o.ptRev)}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Membership and PT figures are sample data until your club software exports are connected or uploaded. The morning check also counts what trainers logged in the app.</p></div>`;
@@ -1269,7 +1351,7 @@ V.history=()=>{
    <label style="display:flex;gap:8px;align-items:center">Measure ${sel('hMet',MET.map(x=>[x[0],x[1]]),k,'style="width:auto"')}</label></div>
   <div class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:4px"><h3 style="margin:0">${esc(m[1])}: ${m[3](tc)} ${m[2]==='flow'?'total':'now'} ${arrow(chg(tc,tp),goodUp(k))} <span style="color:var(--mut);font-weight:500;font-size:14px">vs ${m[3](tp)} the period before</span></h3>
    <span class="legend" style="margin:0"><span><i style="background:var(--acc)"></i>${pName}</span><span><i style="background:var(--mut)"></i>prior period (dashed)</span></span></div>${CH0}</div>
-  ${clubs.length?`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:16px">${clubs.map((c,i)=>{const s=seriesFor(h=>h.loc===c,k,P);const a=periodTotal(s.cur,k),b=periodTotal(s.prev,k);return `<div class="panel" style="margin:0"><h3 style="margin-bottom:2px">${esc(c)}: ${m[3](a)} ${arrow(chg(a,b),goodUp(k))}</h3>${lineChart('hC'+i,s.cur,m[3],{h:150,zero:false,title:c})}</div>`}).join('')}</div>`:''}
+  ${clubs.length?`<div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px">${clubs.map((c,i)=>{const s=seriesFor(h=>h.loc===c,k,P);const a=periodTotal(s.cur,k),b=periodTotal(s.prev,k);return `<div class="panel" style="margin:0"><h3 style="margin-bottom:2px">${esc(c)}: ${m[3](a)} ${arrow(chg(a,b),goodUp(k))}</h3>${lineChart('hC'+i,s.cur,m[3],{h:120,zero:false,title:c})}</div>`}).join('')}</div>`:''}
   <div class="grid2 lbgrid">
   <div class="panel"><h3>Summary for management</h3><p style="margin:0;font-size:16px;line-height:1.6">${esc(summary)}</p><p class="note">Written automatically from the numbers. Change the period or club at the top and it updates.</p></div>
   <div class="panel"><h3>Every measure, ${pName} vs the period before</h3><div class="scroll"><table><thead><tr><th>Measure</th><th class="n">This period</th><th class="n">Prior</th><th class="n">Change</th></tr></thead><tbody>
@@ -1328,7 +1410,7 @@ V.sessions=()=>{
   <div class="kpis kpi5">${STYPES.map(t=>kpi(num(tot(t)),t+'s')).join('')}</div>
   <div class="panel"><div class="scroll"><table><thead><tr><th>Trainer</th><th>Club</th>${STYPES.map(t=>`<th class="n">${t}</th>`).join('')}<th class="n">Floor talks</th><th class="n">Total</th></tr></thead><tbody>
   ${rows.sort((a,b)=>b.items.length-a.items.length).map(r=>`<tr><td>${esc(r.s.name)}</td><td>${esc(r.s.club)}</td>${STYPES.map(t=>`<td class="n">${cnt(r,t)||''}</td>`).join('')}<td class="n">${r.floor||''}</td><td class="n"><b>${r.items.length}</b></td></tr>`).join('')}</tbody></table></div></div>
-  <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${rows.filter(r=>r.items.length).map(r=>`<div class="panel" style="margin:0"><h3>${esc(r.s.name)} <span style="color:var(--mut);font-weight:500">· ${esc(r.s.club)}</span></h3><ul class="todo">${r.items.map(i=>`<li><span class="mono" style="color:var(--mut);min-width:3.2em">${esc(i.t||'–')}</span><span style="flex:1">${esc(i.client)}${i.notes?`<div style="color:var(--mut);font-size:12.5px">${esc(i.notes)}</div>`:''}</span><span class="badge ${i.type==='PT session'?'b-n':i.type==='Small group class'?'b-n':'b-mid'}">${esc(i.type)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="grid2 cbox" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${rows.filter(r=>r.items.length).map(r=>`<div class="panel" style="margin:0"><h3>${esc(r.s.name)} <span style="color:var(--mut);font-weight:500">· ${esc(r.s.club)}</span></h3><ul class="todo">${r.items.map(i=>`<li><span class="mono" style="color:var(--mut);min-width:3.2em">${esc(i.t||'–')}</span><span style="flex:1">${esc(i.client)}${i.notes?`<div style="color:var(--mut);font-size:12.5px">${esc(i.notes)}</div>`:''}</span><span class="badge ${i.type==='PT session'?'b-n':i.type==='Small group class'?'b-n':'b-mid'}">${esc(i.type)}</span></li>`).join('')}</ul></div>`).join('')}</div>
   <p class="note">Trainers log sessions from My day or here. Assessments and 15-minute sessions logged with the assessment form appear automatically.</p>`;
 };
 
@@ -1746,7 +1828,7 @@ V.retention=()=>{
   const avgV=avg(vs,x=>x.v.v30)/30*7;
   return `${flash?`<div class="flash">${esc(flash)}</div>`:''}<p class="headline"><span>${num(risk.length)}</span> members haven’t been in for 2 weeks or more, and ${num(behind.length)} new members are falling behind on visits.</p>
   <div class="kpis kpi5">${kpi(cnt('r_risk',risk.length),'At risk: no visit in 14+ days',`<i style="color:var(--mut)">${f1(pct(risk.length,ms.length))}% of members</i>`)}${kpi(cnt('r_beh',behind.length),'New members behind on visits',`<i style="color:var(--mut)">of ${num(onb.length)} in their first 5 weeks</i>`)}
-   ${kpi(avgV.toFixed(2),'Visits per member per week')}${kpi(f1(churn)+'%','Monthly cancellation rate',`<i style="color:var(${churn<=3.5?'--good':'--bad'})">${num(c30)} cancels vs ${num(j30)} joins</i>`)}${kpi(f0(ret),'Yearly retention (estimated)',`<i style="color:var(${ret>=BENCH.retention?'--good':'--bad'})">industry median ${BENCH.retention}%</i>`)}</div>
+   ${gkpi(avgV.toFixed(2),'Visits per member per week',`<i style="color:var(--mut)">goal 2 a week</i>`,avgV,4,2,gState(avgV,2,true,.5))}${gkpi(f1(churn)+'%','Monthly cancellation rate',`<i style="color:var(${churn<=3.5?'--good':'--bad'})">${num(c30)} cancels vs ${num(j30)} joins</i>`,churn,8,3.5,gState(churn,3.5,false,1))}${gkpi(f0(ret),'Yearly retention (estimated)',`<i style="color:var(${ret>=BENCH.retention?'--good':'--bad'})">industry median ${BENCH.retention}%</i>`,ret,100,BENCH.retention,gState(ret,BENCH.retention,true,8))}</div>
   <div class="grid2"><div class="panel"><h3>How often members come, last 30 days</h3><div class="bars">${freq.map(([l,n,b])=>bar(l,n,ms.length,null,num(n)+' · '+f0(pct(n,ms.length)),b>=40?'lo':b<=26.5?'ok':'')).join('')}</div>
    <p class="note">Members who come less than every two weeks cancel far more: in one study of 801,000 memberships, 44% of them cancelled within 2 years, against 23% of members coming 3+ times a week. Getting people to a weekly habit is the biggest retention lever.</p></div>
    <div class="panel"><h3>New-member onboarding: visit targets</h3><table><thead><tr><th>By day</th><th class="n">Target visits</th><th class="n">Members due</th><th class="n">Behind</th></tr></thead><tbody>
@@ -1771,8 +1853,8 @@ V.money=()=>{
   const byC=cl.map(c=>({c,w:moneyWin([c],30,1)})).sort((a,b)=>a.w.collect-b.w.collect);
   const mix=[['Membership dues',W.memRev],['Personal training',W.ptRev],['Retail & supplements',W.retail],['Other (towels, kids club, smoothie bar)',W.other]];
   return `${flash?`<div class="flash">${esc(flash)}</div>`:''}<p class="headline">${num(yday.length)} payments failed yesterday (${money(sum(yday,x=>x.f.amt))}). ${num(open.length)} are still unpaid from the last 7 days, <span>${money(sum(open,x=>x.f.amt))}</span> at risk.</p>
-  <div class="kpis kpi5">${kpi(f1(W.collect)+'%','Collection rate, 30 days',`<i style="color:var(${W.collect>=BENCH.collect?'--good':W.collect<BENCH.collectLow?'--bad':'--warn'})">benchmark ${BENCH.collect}%</i>`)}${kpi(cnt('m_open',open.length),'Failed payments still open',`<i style="color:var(--mut)">${money(sum(open,x=>x.f.amt))}</i>`)}${kpi(cnt('m_nc',nc.length),'New members with no card on file')}
-   ${kpi(cnt('m_rpm',W.total/Math.max(1,W.active),'money'),'Revenue per member, 30 days',arrow(chg(W.total/Math.max(1,W.active),P.total/Math.max(1,P.active))))}${kpi(f1(pct(W.nonDues,W.total))+'%','Non-dues revenue share',arrow(chg(pct(W.nonDues,W.total),pct(P.nonDues,P.total))))}</div>
+  <div class="kpis kpi5">${gkpi(f1(W.collect)+'%','Collection rate, 30 days',`<i style="color:var(${W.collect>=BENCH.collect?'--good':W.collect<BENCH.collectLow?'--bad':'--warn'})">benchmark ${BENCH.collect}%</i>`,W.collect,100,BENCH.collect,W.collect>=BENCH.collect?'':W.collect<BENCH.collectLow?'lo':'mid',70)}${kpi(cnt('m_open',open.length),'Failed payments still open',`<i style="color:var(--mut)">${money(sum(open,x=>x.f.amt))}</i>`)}${kpi(cnt('m_nc',nc.length),'New members with no card on file')}
+   ${kpi(cnt('m_rpm',W.total/Math.max(1,W.active),'money'),'Revenue per member, 30 days',arrow(chg(W.total/Math.max(1,W.active),P.total/Math.max(1,P.active))))}${gkpi(f1(pct(W.nonDues,W.total))+'%','Non-dues revenue share',arrow(chg(pct(W.nonDues,W.total),pct(P.nonDues,P.total))),pct(W.nonDues,W.total),60,null)}</div>
   <div class="grid2"><div class="panel"><h3>Revenue mix, last 30 days: ${money(W.total)}</h3><div class="bars">${mix.map(([l,v])=>bar(l,v,W.total,null,money(v)+' · '+f0(pct(v,W.total)))).join('')}</div>
    <p class="note">Everything that isn’t dues (PT, retail, extras) is your non-dues revenue. It grows revenue per member without needing more members. Prior 30 days: ${money(P.total)} (${arrow(chg(W.total,P.total))}).</p></div>
    <div class="panel"><h3>Collection rate by club, 30 days</h3><div class="bars">${byC.map(x=>bar(x.c,x.w.collect,100,BENCH.collect,f1(x.w.collect)+'%',x.w.collect>=BENCH.collect?'ok':x.w.collect<BENCH.collectLow?'lo':'')).join('')}</div>
@@ -1852,6 +1934,8 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RED)retu
     el.style.transform=`perspective(700px) rotateX(${(-py*9).toFixed(2)}deg) rotateY(${(px*11).toFixed(2)}deg) translateZ(8px)`;el.style.setProperty('--gx',((px+.5)*100).toFixed(0)+'%');el.style.setProperty('--gy',((py+.5)*100).toFixed(0)+'%')})},{passive:true});
 document.addEventListener('pointerleave',()=>{if(tiltEl){tiltEl.style.transform='';tiltEl=null}},true);
 
+function boxify(root){root.querySelectorAll('table').forEach(t=>{if((t.tBodies[0]?.rows.length||0)<=10)return;let w=t.parentElement;if(!w.classList.contains('scroll')){w=document.createElement('div');w.className='scroll';t.before(w);w.append(t)}w.classList.add('tbox')});
+  root.querySelectorAll('.bars').forEach(b=>{if(b.children.length>36)b.classList.add('bbox')})}
 function render(){
   if(!BOOTED)return;
   const all=allClubs();const regs=[...new Set(all.map(c=>META(c).region))];const areas=[...new Set(all.filter(c=>SC.r==='All'||META(c).region===SC.r).map(c=>META(c).area))];const cls=all.filter(c=>(SC.r==='All'||META(c).region===SC.r)&&(SC.a==='All'||META(c).area===SC.a));
@@ -1862,9 +1946,10 @@ function render(){
     $('#secs').hidden=false;$('#secs').innerHTML=SECS.map(([n,ts])=>`<a href="#${ui.secLast[n]||ts[0]}" class="${n===cs?'on':''}"${n===cs?' aria-current="true"':''}>${n}</a>`).join('');
     $('#tabs').innerHTML=(SECS.find(x=>x[0]===cs)?.[1]||[]).map(k=>`<a href="#${k}" class="${k===tab?'on':''}">${TN[k]}</a>`).join('')}
   else{$('#secs').hidden=true;$('#secs').innerHTML='';$('#tabs').innerHTML=TABS.filter(([k])=>!MGR_TABS.includes(k)).map(([k,t])=>`<a href="#${k}" class="${k===tab?'on':''}">${t}</a>`).join('')}
+  {const ta=k=>`<a href="#${k}" class="${k===tab?'on':''}"${k===tab?' aria-current="page"':''}>${TN[k]}</a>`;const tr=$('#tree');const html=isMgr()?SECS.map(([n,ts])=>`<p>${n}</p>${ts.map(ta).join('')}`).join(''):`<p>Pages</p>${TABS.filter(([k])=>!MGR_TABS.includes(k)).map(([k])=>ta(k)).join('')}`;if(tr._h!==html){tr._h=html;tr.innerHTML=html}const on=tr.querySelector('.on');if(on){const r=on.getBoundingClientRect(),h=$('header').getBoundingClientRect();if(r.top<h.top||r.bottom>h.bottom)on.scrollIntoView({block:'nearest'})}}
   clearInterval(liveTimer);liveTimer=null;if(tab==='live')liveTimer=setInterval(liveTick,2500);
   const fresh=tab!==lastTab;lastTab=tab;if(fresh)SEEN.clear();ANIM=fresh&&!RED;
-  CH={};try{const vw=$('#view');vw.classList.remove('boot');vw.innerHTML=V[tab]();ANIM=false;if(fresh&&!RED){vw.classList.remove('enter');void vw.offsetWidth;vw.classList.add('enter');clearTimeout(vw._et);vw._et=setTimeout(()=>vw.classList.remove('enter'),1500)}drawCharts();animateNumbers()}catch(e){$('#view').textContent='Something went wrong: '+e.message;console.error(e)}
+  CH={};try{const vw=$('#view');vw.classList.remove('boot');vw.innerHTML=V[tab]();boxify(vw);ANIM=false;if(fresh&&!RED){vw.classList.remove('enter');void vw.offsetWidth;vw.classList.add('enter');clearTimeout(vw._et);vw._et=setTimeout(()=>vw.classList.remove('enter'),1500)}drawCharts();animateNumbers()}catch(e){$('#view').textContent='Something went wrong: '+e.message;console.error(e)}
   flash='';
 }
 addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='overview')h='dash';if(TABS.some(t=>t[0]===h)){tab=h;if(!keepForm)ui.form=null;keepForm=false;dirty=false;render();scrollTo(0,0)}});
