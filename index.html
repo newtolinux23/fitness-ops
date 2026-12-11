@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fitness Ops Console</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Fitness Ops Console · FewerScreen</title>
+<meta name="description" content="Fitness Ops Console, a FewerScreen app. Less typing. More business.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -271,12 +271,20 @@ header .sub{font-size:13px}
 .bars .v{font-size:12px}
 .tabs{-webkit-overflow-scrolling:touch}
 }
+/* FewerScreen brand */
+.fsmark{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;padding:3px 11px 3px 8px;border-radius:99px;background:#ffffff1a;border:1px solid #ffffff33;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.fsmark:hover{background:#ffffff2e}.fsmark:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fsdot{width:9px;height:9px;border-radius:3px;background:var(--acc);box-shadow:4px 4px 0 -1px #ffffff80}
+.fsfoot{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;padding-bottom:max(22px,env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px}
+.fsfoot .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.fsfoot a{color:inherit;font-weight:700;text-decoration-color:var(--acc);text-underline-offset:3px}
+.fsfoot .fstag{color:var(--ink);font-weight:600}
 </style>
 
 <header class="band">
   <div class="wrap">
     <div class="hrow">
-      <div><h1>Fitness Ops Console</h1><p class="sub" id="sub">Goals, personal training, sales, satisfaction and cleaning for every region, area and club. Built by Rob Alicea. All names, phone numbers and figures are sample data.</p></div>
+      <div><a class="fsmark" href="https://fewerscreen.com/" target="_blank" rel="noopener" aria-label="FewerScreen website"><span class="fsdot" aria-hidden="true"></span>FewerScreen</a><h1>Fitness Ops Console</h1><p class="sub" id="sub">Goals, personal training, sales, satisfaction and cleaning for every region, area and club. A FewerScreen app by Rob Alicea. All names, phone numbers and figures are sample data.</p></div>
       <div class="scope" id="locs" role="group" aria-label="Region, area and club"></div>
     </div>
     <nav class="secs" id="secs" aria-label="Sections"></nav>
@@ -284,6 +292,7 @@ header .sub{font-size:13px}
   </div>
 </header>
 <main class="band"><div class="wrap boot" id="view">Loading the console…</div></main>
+<footer class="band fsfoot noprint"><div class="wrap"><span><b>Fitness Ops Console</b> is a <a href="https://fewerscreen.com/" target="_blank" rel="noopener">FewerScreen</a> app, built by Rob Alicea.</span><span class="fstag">Less typing. More business.</span><span>© 2026 FewerScreen · All data shown is sample data.</span></div></footer>
 
 <script>
 {
@@ -1473,7 +1482,7 @@ V.fitness=()=>{
    <p class="note">Norms: VO2 max table from your assessment sheet, Cooper distances and push-ups from <a href="https://www.topendsports.com/testing/tests/cooper.htm">Topend Sports</a> (ACSM-based push-up norms; standard push-ups only).</p></details>`;
 };
 function fitDownload(f){const html=`<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Fitness assessment: ${esc(f.client)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}.n{text-align:right}.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}.b-ok{background:#d8f0e0}.b-mid{background:#f7ead2}.b-no{background:#f6d9da}.noprint{display:none}h3{margin-top:22px;border-bottom:2px solid #ff4f00;padding-bottom:4px}.grid2,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fmsgrid{display:flex;flex-wrap:wrap;gap:8px}.fms{border:1px solid #ddd;border-radius:8px;padding:6px 10px}.pcard{border:1px solid #ddd;border-radius:8px;padding:8px}</style></head><body>${fitReport(f)}</body></html>`;
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Fitness assessment: ${esc(f.client)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}.n{text-align:right}.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}.b-ok{background:#d8f0e0}.b-mid{background:#f7ead2}.b-no{background:#f6d9da}.noprint{display:none}h3{margin-top:22px;border-bottom:2px solid #ff4f00;padding-bottom:4px}.grid2,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fmsgrid{display:flex;flex-wrap:wrap;gap:8px}.fms{border:1px solid #ddd;border-radius:8px;padding:6px 10px}.pcard{border:1px solid #ddd;border-radius:8px;padding:8px}</style></head><body>${fitReport(f)}<p style="margin-top:28px;padding-top:8px;border-top:1px solid #ddd;color:#666;font-size:12px">Prepared with Fitness Ops Console, a FewerScreen app · fewerscreen.com</p></body></html>`;
   return html}
 
 // ---------- v4: goals, leaderboard, satisfaction, kudos, AI report, boardroom ----------
